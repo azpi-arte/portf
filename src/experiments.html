@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>experiments</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+
+    
+    <header>
+      <nav>
+        <a href="/src/index.html"> Home </a>
+        <a href="/src/about.html"> About Me </a>
+        <a href="/src/portfolio.html"> Portfolio </a>
+        <a href="/src/contact.html"> Contact </a>
+        <a href="/src/experiments.html"> Experiments </a>
+        <button aria-label="Open settings" command="show-modal" commandfor="settings-dialog">
+          Settings 
+        </button>
+        <dialog id="settings-dialog" >
+          <button command="close" commandfor="settings-dialog"> Close Settings </button>
+          <label> Dark Mode: </label>
+          <input type="checkbox" id="dark-mode">
+        </dialog>
+      </nav>
+    </header>
+
+    <picture> 
+      <source srcset="/src/assets/images/vegas-small.webp" media="(max-width: 850px)">
+      <source srcset="/src/assets/images/vegas-full.webp" media="(min-width: 1100px)">
+      <img src="/src/assets/images/vegas-large.jpg" alt="jesus holding the peace sign in Las Vegas.">
+    </picture>
+    
+    
+    <h2> audio </h2>
+    <audio controls>
+      <source src="/src/assets/audio/stones.mp3" type="audio/mp3"> 
+      This audio element is not supported by your browser
+    </audio>
+
+    <h2> video </h2>
+    <video controls width="450" height="550">
+      <source src="/src/assets/videos/output.mp4" type="video/mp4">
+      Bro, go get a better browser fr.
+    </video>
+   
+    <canvas id="fart" width="400" height="200"></canvas>
+
+    <script>
+      const ctx = document.getElementById("fart").getContext("2d");
+
+      ctx.fillStyle = "brown";
+      ctx.fillRect(0, 0, 400, 200);
+
+      ctx.fillStyle = "lime";
+      ctx.beginPath();
+      ctx.arc(170, 100, 50, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(230, 100, 50, 0, Math.PI * 2);
+      ctx.fill();
+    </script>
+
+
+    <template id="cs-project-template">
+      <article class="cs-project">
+        <cs-project-showcase>
+          <h1 class="project-title"></h1>
+
+          <section class="project-intro">
+            <div>
+              <p><b>Project description:</b> <span class="project-description"></span></p>
+              <br>
+              <p><b>Role:</b> <span class="project-role"></span></p>
+            </div>
+
+            <figure>
+              <picture>
+                <source class="project-image-webp" srcset="">
+                <img class="project-image" src="" alt="">
+              </picture>
+              <figcaption class="project-image-caption"></figcaption>
+            </figure>
+          </section>
+
+          <section class="problems-solutions">
+            <h2>Problems / Solutions</h2>
+
+            <article class="problem-solution">
+              <p><b>Problem:</b> <span class="problem-text"></span></p>
+              <p><b>Solution:</b> <span class="solution-text"></span></p>
+              <br>
+            </article>
+
+            <article class="problem-solution">
+              <p><b>Problem:</b> <span class="problem-text"></span></p>
+              <p><b>Solution:</b> <span class="solution-text"></span></p>
+              <br>
+            </article>
+          </section>
+
+          <section class="demo-section">
+            <h2>Demo</h2>
+
+            <figure>
+              <video class="project-video" controls width="450" height="550">
+                <source class="video-source" src="" type="video/mp4">
+                <span class="video-fallback"></span>
+              </video>
+              <figcaption class="video-caption"></figcaption>
+            </figure>
+          </section>
+        </cs-project-showcase>
+      </article>
+    </template>
+
+  </body>
+</html>
